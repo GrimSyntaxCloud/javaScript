@@ -1,9 +1,9 @@
 import '../css/styles.css';
 import Weather from './CustomElements/Weather/Weather';
-import 'webcomponents.js';
+// Native custom elements are available in supported browsers.
 
 // This will call the getLocation function when the page completes loading
-window.addEventListener('WebComponentsReady',  () => {
+window.addEventListener('DOMContentLoaded',  () => {
     // we used the customElements.define method to define our weather module.
     //  customElements in available on the global window object and accepts two parameters:
     //      The string of what the element will be called and the class that implements

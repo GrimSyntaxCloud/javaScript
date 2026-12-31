@@ -34,7 +34,8 @@ export function initMap() {
 //      it is better to use the document.createElement() method, since it makes the code more readable and easy
 //       to understand when there are a lot of attributes to that element that need dynamic values.
 window.addEventListener("load", () => {
+    if (!GMAP_KEY) { document.getElementById('map').textContent = 'Map requires local configuration.'; return; }
     const $script = document.createElement('script');
-    $script.src = `https://maps.googleapis.com/maps/api/js?key=${GMAP_KEY}&callback=bundle.initMap`;
+    $script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GMAP_KEY)}&callback=bundle.initMap`;
     document.querySelector('body').appendChild($script);
   });

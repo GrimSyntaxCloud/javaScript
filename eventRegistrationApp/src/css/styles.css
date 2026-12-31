@@ -42,3 +42,15 @@ if the device width is less than 736px change the min-width
     min-width: 90vw;
   }
 }
+/* Bootstrap 3 classroom markup compatibility on current Bootstrap. */
+.hidden { display:none !important; }
+.navbar-fixed-top { position:fixed; top:0; right:0; left:0; z-index:1030; }
+.navbar-inverse { background:#222; color:#fff; }
+.navbar-inverse a { color:#ddd; text-decoration:none; }
+.navbar-inverse a:hover { color:#fff; }
+.navbar-toggle { border:1px solid #777; background:transparent; padding:8px; border-radius:4px; }
+.icon-bar { display:block; width:22px; height:2px; margin:4px; background:#aaa; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+.form-group { margin-bottom:15px; }.radio-inline { margin-right:10px; }
+.btn-default { background:#eee; border:1px solid #ccc; }
+@media(min-width:768px) { .navbar-toggle { display:none; } .navbar-collapse.collapse { display:flex!important; } .navbar-nav { flex-direction:row; gap:15px; } }

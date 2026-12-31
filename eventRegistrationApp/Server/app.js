@@ -16,7 +16,7 @@ app.post('/registration', (req, res, next) => {
   for(each in req.body) {
     if(!req.body[each] && each !== 'comment') {
       res.status(400).json({});
-      return next();
+      return;
     }
   }
   setTimeout(() => {
@@ -48,6 +48,8 @@ app.get('/statistics', (req, res, next) => {
 });
 
 const http = require('http').Server(app);
-http.listen(app.get('port'), function() {
+if (require.main === module) http.listen(Number(process.env.PORT || app.get('port')), '127.0.0.1', function() {
   console.log(`Express Server Listening on port ${app.get('port')}.`);
 });
+
+module.exports = app;
