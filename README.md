@@ -13,3 +13,13 @@ Local development servers listen only on loopback (PORT defaults to 8080).
 The Forkify repository snapshot was an unfinished lesson; its HTML references
 recipe art/stylesheets not present in the original checkout. This maintenance
 does not invent an API or claim a finished recipe application.
+
+The Meme Creator, Event Registration and Weather Widget retain their historical
+UI and now use the current webpack toolchain on Node 24. In each folder,
+`npm ci` and `npm run build`; `npm run watch` serves the local development
+site on loopback at port 8080. The Event Registration and Weather Widget
+`Server` directories have separate `npm ci`, `npm test` and `npm start`
+commands. The weather example preserves the historical Dark Sky/Google API
+contract; Dark Sky has been retired, so only synthetic offline provider tests
+are supported. Use FIELD in the maintained showcase for an actual weather demo.
+No historical service is deployed or connected to real credentials.

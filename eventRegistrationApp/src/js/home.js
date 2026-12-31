@@ -2,6 +2,7 @@ import './general';
 import validateRegistrationForm from './services/formValidation/validateRegistrationForm';
 import apiCall from './services/api/apiCall'; // imports apiCall
 import toastr from 'toastr'; //imports toastr
+toastr.options.escapeHtml = true;
 import '../../node_modules/toastr/toastr.less'; // imports styles
 
 
