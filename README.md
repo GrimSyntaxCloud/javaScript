@@ -23,3 +23,13 @@ commands. The weather example preserves the historical Dark Sky/Google API
 contract; Dark Sky has been retired, so only synthetic offline provider tests
 are supported. Use FIELD in the maintained showcase for an actual weather demo.
 No historical service is deployed or connected to real credentials.
+
+The Video Call WebRTC exercise uses native peer connections and a same-origin
+loopback signaling server instead of the obsolete SimpleWebRTC cloud client.
+With Node 24, run `npm ci`, `npm test`, `npm run build`, then `npm start`
+in `videoCallWebRTC`; visit http://127.0.0.1:8080 in two browser tabs.
+The server is intentionally local-only with no external signaling, STUN,
+TURN, or production hosting. Its classroom room creation, joining, peer
+video and leave lifecycle are verified using synthetic browser media.
+Cross-network calling and real device media are not verified. The current
+Relay Room demo remains separate and unchanged.
