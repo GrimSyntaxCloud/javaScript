@@ -1,5 +1,5 @@
 import './general';
-import SimpleWebRTC from 'simplewebrtc';
+import SimpleWebRTC from './local-webrtc';
 
 
 // localVideoEl contains tshe ID of the elements that should contain your local video.
@@ -180,9 +180,11 @@ class Home {
     //      create a method prefixed with the set keyword and the method should have EXACTLY ONE
     //      parameter.
     set room(room) {
-        webrtc.joinRoom(room);
-        this.roomName = room;
-        this.roomCreated();
+        webrtc.joinRoom(room, (err, name) => {
+            if (err) { console.error(err); return; }
+            this.roomName = name;
+            this.roomCreated();
+        });
     }
 
     // To create a getter simply prefix the method with the get keyword with no paramters
@@ -277,4 +279,4 @@ webrtc.on('readyToCall', () => {
 // We will do this in the addRemoteVideo method.
 webrtc.on('videoAdded', ($video, peer) => home.addRemoteVideo($video, peer));
 
-webrtc.on('videoRemoved', ($video, peer) => home.removeRemoveVideo(peer));
+webrtc.on('videoRemoved', ($video, peer) => home.removeRemoteVideo(peer));
