@@ -30,3 +30,18 @@ body {
 .complete {
   text-decoration: line-through;
 }
+/* Local equivalents for the historical Bootstrap 3 layout; no remote scripts. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.42857 Arial, sans-serif; color: #333; }
+.container { width: min(1170px, 100%); margin: auto; padding: 0 15px; }
+.navbar { position: fixed; top: 0; left: 0; right: 0; background: #222; height: 50px; }
+.navbar-brand { display: inline-block; padding: 15px; color: #bbb; font-size: 18px; text-decoration: none; }
+.row { display: flex; flex-wrap: wrap; }
+.col-md-1 { width: 8.333%; }.col-md-2 { width: 16.667%; }.col-md-8 { width: 66.667%; }.col-md-9 { width: 75%; }.col-md-10 { width: 83.333%; }
+.form-control { width: 100%; height: 34px; padding: 6px 12px; border: 1px solid #ccc; border-radius: 4px; }
+.has-error .form-control { border-color: #a94442; }
+.btn { padding: 7px 12px; border: 1px solid #2e6da4; border-radius: 4px; cursor: pointer; }
+.btn-primary { color: white; background: #337ab7; }
+.list-group { list-style: none; padding: 0; }.list-group-item { border: 1px solid #ddd; padding: 10px 15px; }
+.checkbox { min-height: 20px; }.glyphicon-trash::before { content: "\1F5D1"; font-style: normal; }
+@media (max-width: 620px) { .content-area { margin: 0; }.content-area > .col-md-8 { width: 100%; }.content-area > .col-md-2 { display: none; }.input-area { margin: 15px 0; } }

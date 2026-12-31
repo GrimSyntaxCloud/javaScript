@@ -1,0 +1,21 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const fs = require('node:fs');
+test('initial list, adding and toggle/delete persist; task text is escaped', () => {
+  const storage = new Map();
+  const input = { addEventListener(){}, parentElement:{classList:{add(){},remove(){}}}, value:'' };
+  const list = {innerHTML:''};
+  const context = vm.createContext({localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},document:{getElementById:k=>k==='addTask'? input : list},window:{addEventListener:(_,fn)=>fn()}});
+  vm.runInContext(fs.readFileSync('src/js/toDoList.js','utf8'), context);
+  assert.equal(JSON.parse(storage.get('TASKS')).length,3);
+  input.value='<img src=x onerror=alert(1)>';
+  vm.runInContext('toDo.addTaskClick()',context);
+  assert.equal(JSON.parse(storage.get('TASKS')).length,4);
+  assert.ok(list.innerHTML.includes('&lt;img'));
+  assert.ok(!list.innerHTML.includes('<img'));
+  vm.runInContext('toDo.toggleTaskStatus(3)',context);
+  assert.equal(JSON.parse(storage.get('TASKS'))[3].isComplete,true);
+  vm.runInContext('toDo.deleteTask({preventDefault(){}},3)',context);
+  assert.equal(JSON.parse(storage.get('TASKS')).length,3);
+});
