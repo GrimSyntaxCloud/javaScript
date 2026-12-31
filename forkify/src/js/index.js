@@ -1,4 +1,4 @@
-import  x from './test';
+import  x from './test.js';
 
 const y = 23;
 // Global app controller
